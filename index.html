@@ -96,7 +96,7 @@
   .field input {
     width: 100%;
     font-family: 'IBM Plex Sans KR', sans-serif;
-    font-size: 15px;
+    font-size: 16px;
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -176,6 +176,7 @@
   .passage {
     font-size: 18px;
     line-height: 2.8;
+    word-break: keep-all;
     font-family: 'IBM Plex Sans KR', sans-serif;
   }
 
@@ -450,35 +451,35 @@
    answers: 배열 — 여러 정답 허용
    ============================================================ */
 const SEGMENTS = [
-  { type: 'text', text: '오늘은 어머니 생신이세요. 생신 선물을 사' },
-  { type: 'blank', answers: ['야'], syllables: 1 },
-  { type: 'text', text: ' 해서 백화점에 갔어요. 어머니께 따뜻' },
-  { type: 'blank', answers: ['한'], syllables: 1 },
-  { type: 'text', text: ' 스웨터를 사 드' },
-  { type: 'blank', answers: ['리고'], syllables: 2 },
-  { type: 'text', text: ' 싶었어요. 스웨터가 비' },
-  { type: 'blank', answers: ['싼데', '싸도'], syllables: 2 },
-  { type: 'text', text: ' 마음에 들었어요. 스웨터를 사' },
+  { type: 'text', text: '오늘은 어머니 생신이에요. 선물을 사러 동생하고 백화점에 걸어' },
+  { type: 'blank', answers: ['갔어요'], syllables: 3 },
+  { type: 'text', text: '. 날씨가 추' },
+  { type: 'blank', answers: ['워서'], syllables: 2 },
+  { type: 'text', text: ' 어머니께 목도리를 선물' },
+  { type: 'blank', answers: ['하고'], syllables: 2 },
+  { type: 'text', text: ' 싶었어요. 여러 색이 있었' },
+  { type: 'blank', answers: ['는데', '지만'], syllables: 2 },
+  { type: 'text', text: ' 그 중에서 빨' },
+  { type: 'blank', answers: ['간'], syllables: 1 },
+  { type: 'text', text: ' 목도리가 가장 예뻤어요. 목도리를 사' },
   { type: 'blank', answers: ['고'], syllables: 1 },
-  { type: 'text', text: ' 나서 버스 정류장에 갔어요. 그런데 갑자기 비가 와' },
-  { type: 'blank', answers: ['서'], syllables: 1 },
-  { type: 'text', text: ' 택시를 타' },
-  { type: 'blank', answers: ['고'], syllables: 1 },
-  { type: 'text', text: ' 왔어요. 20분' },
-  { type: 'blank', answers: ['이나', '정도'], syllables: 2 },
+  { type: 'text', text: ' 나서 옆에 있' },
+  { type: 'blank', answers: ['는'], syllables: 1 },
+  { type: 'text', text: ' 케이크 가게에 갔어요. 동생이 어제 인터넷으로 주' },
+  { type: 'blank', answers: ['문한'], syllables: 2 },
+  { type: 'text', text: ' 케이크를 찾았어요. 비 때' },
+  { type: 'blank', answers: ['문에'], syllables: 2 },
+  { type: 'text', text: ' 택시를 탔어요. 1시간' },
+  { type: 'blank', answers: ['이나', '정도', '동안'], syllables: 2 },
   { type: 'text', text: ' 걸렸지만 저녁 식사 전에 도착' },
   { type: 'blank', answers: ['할'], syllables: 1 },
-  { type: 'text', text: ' 수 있었어요. 동생은 집 근처 맛' },
-  { type: 'blank', answers: ['있는'], syllables: 2 },
-  { type: 'text', text: ' 카페에서 어제 주' },
-  { type: 'blank', answers: ['문한'], syllables: 2 },
-  { type: 'text', text: ' 케이크를 찾아 왔어요. 아버지께서는 일 때' },
-  { type: 'blank', answers: ['문에'], syllables: 2 },
-  { type: 'text', text: ' 조금 늦으셨어요. 저녁에 우리는 즐겁' },
+  { type: 'text', text: ' 수 있었어요. 저녁에 우리는 즐겁' },
   { type: 'blank', answers: ['게'], syllables: 1 },
-  { type: 'text', text: ' 음식과 케이크를 먹으' },
-  { type: 'blank', answers: ['면서'], syllables: 2 },
-  { type: 'text', text: ' 파티를 시작했어요. 저는 식사 후에 어머니께 선물을 드' },
+  { type: 'text', text: ' 생신 파티를 시작했어요. 생일 축하 노래를 부르' },
+  { type: 'blank', answers: ['면서', '다가', '시던'], syllables: 2 },
+  { type: 'text', text: ' 아버지께서는 어머니께 꽃을 주' },
+  { type: 'blank', answers: ['셨어요'], syllables: 3 },
+  { type: 'text', text: '. 저희는 어머니께 목도리를 드' },
   { type: 'blank', answers: ['렸어요'], syllables: 3 },
   { type: 'text', text: '. 어머니께서 파티를 무척 좋아하셨어요.' },
 ];
@@ -491,6 +492,7 @@ let studentSection = '';
 let submitted = false;
 let blankElements = [];
 let isComposing = false;
+const TEST_VERSION = 'P2-v2';
 let webhookUrl = 'https://script.google.com/macros/s/AKfycbyxb1L_qB01mX5QN9FFdHfGWoGwPRcDPDTmYEt4Z1esCOejvQ2JJ6VzwP1B0k8hau__pA/exec';
 
 /* ============================================================
@@ -589,9 +591,9 @@ function buildPassage() {
       inp.addEventListener('blur', () => group.classList.remove('focused'));
       inp.addEventListener('compositionstart', () => { isComposing = true; });
       inp.addEventListener('compositionend', () => {
-  isComposing = false;
-  setTimeout(() => onBlankInput(idx), 50);
-});
+        isComposing = false;
+        setTimeout(() => onBlankInput(idx), 50);
+      });
       inp.addEventListener('input', () => onBlankInput(idx));
       inp.addEventListener('keydown', e => onBlankKeyDown(e, idx));
       group.addEventListener('click', () => inp.focus());
@@ -751,7 +753,7 @@ async function sendToSheets(data) {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...data, timestamp: new Date().toISOString() }),
+      body: JSON.stringify({ ...data, version: TEST_VERSION, timestamp: new Date().toISOString() }),
     });
     dot.classList.remove('pending');
     dot.style.background = '#3B6D11';
